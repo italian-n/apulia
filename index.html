@@ -4150,16 +4150,6 @@ function gtag_report_conversion(url) {
                 return;
             }
 
-            // Google Ads conversion fires once the order is actually placed,
-            // not on every "add to cart" click.
-            if (payment !== COD_REQUEST_VALUE && typeof gtag === 'function') {
-                gtag('event', 'conversion', {
-                    'send_to': 'AW-18385297819/moROCNWrmeAcEJvD5b5E',
-                    'value': total,
-                    'currency': 'CZK'
-                });
-            }
-
             // The order notification sent to the seller is always composed
             // in Czech regardless of the buyer's chosen UI language, since
             // Eduard (the seller) reads Czech — only the on-site checkout
@@ -4209,6 +4199,14 @@ function gtag_report_conversion(url) {
             try {
                 // Do not claim that a COD inquiry was received unless EmailJS accepted the seller notification.
                 await finalizeOrder(orderData);
+                // Only count an order when the seller notification was accepted, never for a COD inquiry.
+                if (payment !== COD_REQUEST_VALUE && typeof gtag === 'function') {
+                    gtag('event', 'conversion', {
+                        'send_to': 'AW-18385297819/moROCNWrmeAcEJvD5b5E',
+                        'value': total,
+                        'currency': 'CZK'
+                    });
+                }
                 saveCart([]);
                 renderCart();
                 closeCheckout();
