@@ -1962,7 +1962,17 @@ function gtag_report_conversion(url) {
             .checkout-submit::after { animation: none; display: none; }
             .olive-spark { display: none; }
         }
-    </style>
+    
+/* Temporary payment maintenance: clear accessible messaging, no broken card checkout. */
+.payment-maintenance { position:relative; z-index:20; margin:0; padding:16px 24px; background:#18261d; border-block:1px solid rgba(212,175,55,.35); color:#f6f1e7; }
+.payment-maintenance-inner { max-width:1100px; margin:auto; display:flex; flex-wrap:wrap; align-items:center; gap:9px 18px; font-size:14px; line-height:1.55; }
+.payment-maintenance strong { color:#e4c57f; font-size:15px; }
+.payment-maintenance a, .checkout-maintenance a { color:#e7ca8a; text-decoration:underline; text-underline-offset:3px; }
+.checkout-maintenance { padding:13px 15px; margin:10px 0 18px; border:1px solid rgba(212,175,55,.45); border-radius:12px; background:rgba(212,175,55,.08); color:#f6f1e7; font-size:13px; line-height:1.6; }
+.payment-disabled { opacity:.45; cursor:not-allowed!important; }
+.payment-disabled input { cursor:not-allowed; }
+.payment-disabled .payment-disabled-tag { margin-left:auto; color:#e4c57f; font-size:11px; }
+</style>
 
     <!-- Google Ads tag (gtag.js) — loaded with Consent Mode: ad/analytics
          storage defaults to denied until the visitor accepts cookies via
@@ -2028,6 +2038,18 @@ function gtag_report_conversion(url) {
         <i data-lucide="menu" style="width:24px;height:24px;"></i>
     </button>
 </nav>
+
+<!-- Payment maintenance notice: visible on desktop and mobile, translations below. -->
+<section class="payment-maintenance" role="status" aria-live="polite">
+  <div class="payment-maintenance-inner">
+    <strong data-i18n="payment_notice_title">Dočasná odstávka online plateb</strong>
+    <span data-i18n="payment_notice_body">Platby kartou a online převodem přes GoPay jsou dočasně nedostupné z důvodu technické údržby.</span>
+    <span data-i18n="payment_notice_cod">Objednávku na dobírku přes Českou poštu lze nezávazně zaslat ke schválení e-mailem. Případný příplatek Vám předem sdělíme.</span>
+    <span data-i18n="payment_notice_contact">Pro dotazy a domluvu doručení nás kontaktujte:</span>
+    <a href="mailto:eddigood2020@gmail.com">e-mail</a>
+    <a href="https://wa.me/420604264270" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+</section>
 
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
@@ -2513,7 +2535,7 @@ function gtag_report_conversion(url) {
             </div>
         </section>
         <div class="footer-bottom">
-            <a class="pay-banner" href="https://www.gopay.cz" target="_blank" rel="noopener noreferrer" aria-label="Platby zabezpečuje GoPay – VISA, Mastercard, 3D Secure" style="display:block;width:min(100%,420px);margin:0 auto 14px;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.35);opacity:.92;transition:opacity .2s,transform .2s;" onmouseover="this.style.opacity=1;this.style.transform='translateY(-1px)'" onmouseout="this.style.opacity=.92;this.style.transform='none'"><img src="img/payments/payments-strip.jpg" alt="GoPay, VISA, Mastercard, Verified by VISA, Mastercard SecureCode" width="900" height="126" loading="lazy" style="display:block;width:100%;height:auto;"></a>
+            <div class="checkout-maintenance" style="max-width:760px;margin:0 auto 15px;text-align:center;" data-i18n="payments_footer_notice">Online platba GoPay je dočasně nedostupná. Volte dobírku přes Českou poštu nebo bankovní převod.</div>
             <div class="footer-copy" style="margin-bottom:6px;">Prodávající: Eduard Korolov, OSVČ, IČO 22154396, není plátcem DPH · Terezy Novákové 178/29, Řečkovice, 621 00 Brno · +420 604 264 270</div>
             <div class="footer-copy" data-i18n="footer_copy">© 2026 Apulia Olive Oil CZ — Exkluzivní distribuce pro ČR</div>
             <div style="margin-top:10px;"><a href="legal.html" style="font-size:11px;color:rgba(255,255,255,0.35);text-decoration:underline;">Obchodní podmínky · Reklamační řád · GDPR</a></div>
@@ -2558,6 +2580,7 @@ function gtag_report_conversion(url) {
         <button class="checkout-close" id="checkoutCloseBtn"><i data-lucide="x"></i></button>
         <h3 data-i18n="co_title">Dokončit objednávku</h3>
         <p class="checkout-sub" data-i18n="co_sub">Vyplňte údaje pro doručení. Odesláním formuláře objednávku potvrdíte prodávajícímu.</p>
+        <div class="checkout-maintenance" role="note"><strong data-i18n="payment_notice_title">Dočasná odstávka online plateb</strong> <span data-i18n="payment_notice_body">Platby kartou a online převodem přes GoPay jsou dočasně nedostupné z důvodu technické údržby.</span> <span data-i18n="payment_notice_cod">Objednávku na dobírku přes Českou poštu lze nezávazně zaslat ke schválení e-mailem. Případný příplatek Vám předem sdělíme.</span> <a href="mailto:eddigood2020@gmail.com">E-mail</a> · <a href="https://wa.me/420604264270" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
         <form id="checkoutForm">
             <div class="checkout-field">
                 <label data-i18n="co_name">Jméno a příjmení</label>
@@ -3001,10 +3024,11 @@ function gtag_report_conversion(url) {
             <div class="checkout-field">
                 <label data-i18n="co_payment">Způsob platby</label>
                 <div class="payment-options">
-                    <label class="delivery-option"><input type="radio" name="payment" value="Platební karta (platební brána)" checked> <span class="opt-logo pair has-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><img src="img/payments/visa.png" alt="VISA" onerror="var t=this.parentNode;this.remove();if(t&&!t.querySelector('img'))t.classList.remove('has-img')"><img src="img/payments/mastercard.png" alt="Mastercard" onerror="var t=this.parentNode;this.remove();if(t&&!t.querySelector('img'))t.classList.remove('has-img')"></span> <span class="opt-text" data-i18n="pay_card">Platební karta</span></label>
-                    <label class="delivery-option"><input type="radio" name="payment" value="Online převod (platební brána)"> <span class="opt-logo has-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><img src="img/payments/gopay.png" alt="GoPay" onerror="var t=this.parentNode;this.remove();if(t&&!t.querySelector('img'))t.classList.remove('has-img')"></span> <span class="opt-text" data-i18n="pay_gopay_bank">Online převod z účtu (GoPay)</span></label>
-                    <label class="delivery-option"><input type="radio" name="payment" value="Hotově při převzetí"> <span class="opt-logo has-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><img class="logo-sq" src="img/payments/cash.png" alt="Hotově" onerror="var t=this.parentNode;this.remove();if(t&&!t.querySelector('img'))t.classList.remove('has-img')"></span> <span class="opt-text" data-i18n="pay_cash">Hotově při převzetí</span></label>
-                    <label class="delivery-option"><input type="radio" name="payment" value="Bankovní převod"> <span class="opt-logo has-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><img class="logo-sq" src="img/payments/bank.png" alt="Bankovní převod" onerror="var t=this.parentNode;this.remove();if(t&&!t.querySelector('img'))t.classList.remove('has-img')"></span> <span class="opt-text" data-i18n="pay_transfer">Bankovní převod</span></label>
+                    <label class="delivery-option"><input type="radio" name="payment" value="Dobírka po potvrzení e-mailem (Česká pošta)" checked> <span class="opt-logo"><i data-lucide="package-check"></i></span> <span class="opt-text" data-i18n="pay_cod">Dobírka – Česká pošta (po potvrzení e-mailem)</span></label>
+                    <label class="delivery-option"><input type="radio" name="payment" value="Bankovní převod"> <span class="opt-logo"><i data-lucide="landmark"></i></span> <span class="opt-text" data-i18n="pay_transfer">Bankovní převod</span></label>
+                    <label class="delivery-option"><input type="radio" name="payment" value="Hotově při převzetí"> <span class="opt-logo"><i data-lucide="banknote"></i></span> <span class="opt-text" data-i18n="pay_cash">Hotově při převzetí</span></label>
+                    <label class="delivery-option payment-disabled"><input type="radio" name="payment" value="Platební karta (platební brána)" disabled> <span class="opt-logo"><i data-lucide="credit-card"></i></span> <span class="opt-text" data-i18n="pay_card">Platební karta</span> <span class="payment-disabled-tag" data-i18n="pay_unavailable">Dočasně nedostupné</span></label>
+                    <label class="delivery-option payment-disabled"><input type="radio" name="payment" value="Online převod (platební brána)" disabled> <span class="opt-logo"><i data-lucide="landmark"></i></span> <span class="opt-text" data-i18n="pay_gopay_bank">Online převod z účtu (GoPay)</span> <span class="payment-disabled-tag" data-i18n="pay_unavailable">Dočasně nedostupné</span></label>
                 </div>
             </div>
             <div class="checkout-error" id="checkoutError"></div>
@@ -3045,6 +3069,19 @@ function gtag_report_conversion(url) {
     /* ===================== i18n ===================== */
     const translations = {
         cs: {
+            payment_notice_title: "Dočasná odstávka online plateb",
+            payment_notice_body: "Platby kartou a online převodem přes GoPay jsou dočasně nedostupné z důvodu technické údržby.",
+            payment_notice_cod: "Objednávku na dobírku přes Českou poštu lze nezávazně zaslat ke schválení e-mailem. Případný příplatek Vám předem sdělíme.",
+            payment_notice_contact: "Pro dotazy a domluvu doručení nás kontaktujte:",
+            pay_unavailable: "Dočasně nedostupné",
+            pay_cod: "Dobírka – Česká pošta (po potvrzení e-mailem)",
+            co_submit_cod: "Odeslat nezávaznou poptávku",
+            cod_only_post: "Pro dobírku prosím zvolte doručení Českou poštou (Balík Do ruky) v rámci ČR.",
+            cod_success_title: "Poptávka na dobírku odeslána",
+            cod_request_sent: "Děkujeme! Vaši nezávaznou poptávku na dobírku jsme odeslali e-mailem. Před potvrzením objednávky Vám sdělíme celkovou cenu včetně případného příplatku za dobírku. Zboží odešleme až po Vašem souhlasu.",
+            payments_footer_notice: "Online platba GoPay je dočasně nedostupná. Volte dobírku přes Českou poštu nebo bankovní převod.",
+            payment_unavailable_error: "Online platby dočasně nefungují. Zvolte prosím dobírku nebo bankovní převod.",
+            co_submit_binding: "Objednávka zavazující k platbě",
             nav_products: "Produkty", nav_delivery: "Doprava", nav_order: "Objednat", nav_reviews: "Recenze",
             hero_badge: "100% Italiano · Přímý dovoz do ČR",
             hero_title1: "Prémiový olivový olej", hero_title2: "z Apulie pro vás",
@@ -3115,6 +3152,19 @@ function gtag_report_conversion(url) {
             meta_desc: "Prémiový extra panenský olivový olej přímo z Apulie, Itálie. Lisování za studena, bez zprostředkovatelů. Doprava po celé ČR, osobní odběr v Brně."
         },
         en: {
+            payment_notice_title: "Online payments temporarily unavailable",
+            payment_notice_body: "Card payments and GoPay online transfers are temporarily unavailable due to technical maintenance.",
+            payment_notice_cod: "You can send a non-binding cash-on-delivery request via Czech Post for email confirmation. Any extra fee will be disclosed in advance.",
+            payment_notice_contact: "For questions or delivery arrangements, contact us:",
+            pay_unavailable: "Temporarily unavailable",
+            pay_cod: "Cash on delivery – Czech Post (subject to email confirmation)",
+            co_submit_cod: "Send non-binding request",
+            cod_only_post: "For cash on delivery, choose Czech Post (Balík Do ruky) within Czechia.",
+            cod_success_title: "COD request sent",
+            cod_request_sent: "Thank you! Your non-binding cash-on-delivery request has been emailed. We will confirm the full amount, including any COD surcharge, before accepting the order. We will only dispatch after your consent.",
+            payments_footer_notice: "Online GoPay payments are temporarily unavailable. Choose Czech Post cash on delivery or bank transfer.",
+            payment_unavailable_error: "Online payments are temporarily unavailable. Please choose cash on delivery or bank transfer.",
+            co_submit_binding: "Place order with obligation to pay",
             nav_products: "Products", nav_delivery: "Delivery", nav_order: "Order now", nav_reviews: "Reviews",
             hero_badge: "100% Italian · Direct import to Czechia",
             hero_title1: "Premium olive oil", hero_title2: "from Apulia, for you",
@@ -3185,6 +3235,19 @@ function gtag_report_conversion(url) {
             meta_desc: "Premium extra virgin olive oil direct from Apulia, Italy. Cold-pressed, no middlemen. Delivery across Czechia, pickup in Brno."
         },
         uk: {
+            payment_notice_title: "Онлайн-оплата тимчасово недоступна",
+            payment_notice_body: "Оплата карткою та онлайн-переказ через GoPay тимчасово недоступні через технічні роботи.",
+            payment_notice_cod: "Можна надіслати необов'язковий запит на післяплату через Česká pošta з підтвердженням електронною поштою. Про можливу доплату повідомимо заздалегідь.",
+            payment_notice_contact: "Запитання та узгодження доставки:",
+            pay_unavailable: "Тимчасово недоступно",
+            pay_cod: "Післяплата — Česká pošta (після підтвердження e-mail)",
+            co_submit_cod: "Надіслати запит без зобов'язань",
+            cod_only_post: "Для післяплати виберіть Česká pošta (Balík Do ruky) в межах Чехії.",
+            cod_success_title: "Запит на післяплату надіслано",
+            cod_request_sent: "Дякуємо! Необов'язковий запит на післяплату надіслано електронною поштою. Повну ціну, включно з можливою доплатою, погодимо до прийняття замовлення. Відправлення — лише після вашої згоди.",
+            payments_footer_notice: "Онлайн-оплата GoPay тимчасово недоступна. Виберіть післяплату Česká pošta або банківський переказ.",
+            payment_unavailable_error: "Онлайн-оплата тимчасово недоступна. Виберіть післяплату або банківський переказ.",
+            co_submit_binding: "Оформити замовлення із зобов'язанням оплати",
             nav_products: "Продукти", nav_delivery: "Доставка", nav_order: "Замовити", nav_reviews: "Відгуки",
             hero_badge: "100% Italiano · Прямий імпорт до Чехії",
             hero_title1: "Преміальна оливкова олія", hero_title2: "з Апулії для вас",
@@ -3255,6 +3318,19 @@ function gtag_report_conversion(url) {
             meta_desc: "Преміальна оливкова олія Extra Virgin напряму з Апулії, Італія. Холодний віджим, без посередників. Доставка по всій Чехії, самовивіз у Брно."
         },
         ru: {
+            payment_notice_title: "Онлайн-оплата временно недоступна",
+            payment_notice_body: "Оплата картой и онлайн-переводы GoPay временно недоступны из-за технических работ.",
+            payment_notice_cod: "Можно отправить необязательный запрос на наложенный платёж через Česká pošta с подтверждением по электронной почте. О возможной доплате сообщим заранее.",
+            payment_notice_contact: "Вопросы и согласование доставки:",
+            pay_unavailable: "Временно недоступно",
+            pay_cod: "Наложенный платёж — Česká pošta (после подтверждения e-mail)",
+            co_submit_cod: "Отправить запрос без обязательств",
+            cod_only_post: "Для наложенного платежа выберите Česká pošta (Balík Do ruky) в пределах Чехии.",
+            cod_success_title: "Запрос на наложенный платёж отправлен",
+            cod_request_sent: "Спасибо! Необязательный запрос отправлен по электронной почте. Общую цену, включая возможную доплату, подтвердим до принятия заказа. Отправим товар только с вашего согласия.",
+            payments_footer_notice: "Онлайн-оплата GoPay временно недоступна. Выберите наложенный платёж или банковский перевод.",
+            payment_unavailable_error: "Онлайн-оплата временно недоступна. Выберите наложенный платёж или перевод.",
+            co_submit_binding: "Оформить заказ с обязательством оплаты",
             nav_products: "Продукты", nav_delivery: "Доставка", nav_order: "Заказать", nav_reviews: "Отзывы",
             hero_badge: "100% Italiano · Прямой импорт в Чехию",
             hero_title1: "Премиальное оливковое масло", hero_title2: "из Апулии для вас",
@@ -3325,6 +3401,19 @@ function gtag_report_conversion(url) {
             meta_desc: "Премиальное оливковое масло Extra Virgin напрямую из Апулии, Италия. Холодный отжим, без посредников. Доставка по всей Чехии, самовывоз в Брно."
         },
         it: {
+            payment_notice_title: "Pagamenti online temporaneamente sospesi",
+            payment_notice_body: "I pagamenti con carta e i bonifici online tramite GoPay sono temporaneamente sospesi per manutenzione tecnica.",
+            payment_notice_cod: "Potete inviare una richiesta non vincolante di contrassegno tramite Česká pošta, da confermare via e-mail. Eventuali supplementi saranno comunicati prima.",
+            payment_notice_contact: "Per domande o accordi sulla consegna, contattateci:",
+            pay_unavailable: "Temporaneamente non disponibile",
+            pay_cod: "Contrassegno – Česká pošta (previa conferma via e-mail)",
+            co_submit_cod: "Invia richiesta non vincolante",
+            cod_only_post: "Per il contrassegno selezionate Česká pošta (Balík Do ruky) nella Repubblica Ceca.",
+            cod_success_title: "Richiesta di contrassegno inviata",
+            cod_request_sent: "Grazie! La richiesta non vincolante è stata inviata via e-mail. Confermeremo l'importo totale, inclusi eventuali supplementi, prima di accettare l'ordine. Spediremo solo dopo il vostro consenso.",
+            payments_footer_notice: "I pagamenti GoPay sono sospesi. Scegliete il contrassegno Česká pošta o il bonifico bancario.",
+            payment_unavailable_error: "I pagamenti online sono sospesi. Scegliete il contrassegno o il bonifico.",
+            co_submit_binding: "Ordine con obbligo di pagamento",
             nav_products: "Prodotti", nav_delivery: "Consegna", nav_order: "Ordina ora", nav_reviews: "Recensioni",
             hero_badge: "100% Italiano · Importazione diretta in Rep. Ceca",
             hero_title1: "Olio d'oliva premium", hero_title2: "dalla Puglia per voi",
@@ -3395,6 +3484,19 @@ function gtag_report_conversion(url) {
             meta_desc: "Olio extravergine di oliva premium direttamente dalla Puglia, Italia. Spremitura a freddo, senza intermediari. Consegna in tutta la Rep. Ceca, ritiro a Brno."
         },
         de: {
+            payment_notice_title: "Online-Zahlungen vorübergehend nicht verfügbar",
+            payment_notice_body: "Kartenzahlungen und GoPay-Onlineüberweisungen sind wegen technischer Wartung vorübergehend nicht verfügbar.",
+            payment_notice_cod: "Eine unverbindliche Anfrage zur Nachnahme per Česká pošta ist möglich; wir bestätigen diese per E-Mail. Etwaige Zusatzkosten teilen wir vorab mit.",
+            payment_notice_contact: "Für Fragen und Lieferabsprachen kontaktieren Sie uns:",
+            pay_unavailable: "Vorübergehend nicht verfügbar",
+            pay_cod: "Nachnahme – Česká pošta (nach Bestätigung per E-Mail)",
+            co_submit_cod: "Unverbindliche Anfrage senden",
+            cod_only_post: "Für Nachnahme wählen Sie bitte Česká pošta (Balík Do ruky) innerhalb Tschechiens.",
+            cod_success_title: "Nachnahmeanfrage versendet",
+            cod_request_sent: "Vielen Dank! Ihre unverbindliche Anfrage wurde per E-Mail gesendet. Den Gesamtpreis einschließlich eventueller Nachnahmegebühren bestätigen wir vor Annahme der Bestellung. Versand nur mit Ihrer Zustimmung.",
+            payments_footer_notice: "GoPay-Onlinezahlungen sind vorübergehend nicht verfügbar. Bitte Nachnahme oder Überweisung wählen.",
+            payment_unavailable_error: "Online-Zahlungen sind derzeit nicht verfügbar. Bitte Nachnahme oder Überweisung wählen.",
+            co_submit_binding: "Kostenpflichtig bestellen",
             nav_products: "Produkte", nav_delivery: "Lieferung", nav_order: "Jetzt bestellen", nav_reviews: "Bewertungen",
             hero_badge: "100% Italiano · Direktimport nach Tschechien",
             hero_title1: "Premium-Olivenöl", hero_title2: "aus Apulien für Sie",
@@ -3465,6 +3567,19 @@ function gtag_report_conversion(url) {
             meta_desc: "Premium natives Olivenöl extra direkt aus Apulien, Italien. Kaltgepresst, ohne Zwischenhändler. Lieferung in ganz Tschechien, Abholung in Brünn."
         },
         pl: {
+            payment_notice_title: "Płatności online tymczasowo niedostępne",
+            payment_notice_body: "Płatności kartą i przelewy online GoPay są tymczasowo niedostępne z powodu prac technicznych.",
+            payment_notice_cod: "Można wysłać niewiążące zapytanie o pobranie za pośrednictwem Česká pošta, z potwierdzeniem e-mailem. Ewentualne dopłaty podamy z wyprzedzeniem.",
+            payment_notice_contact: "Pytania i uzgodnienie dostawy:",
+            pay_unavailable: "Tymczasowo niedostępne",
+            pay_cod: "Pobranie – Česká pošta (po potwierdzeniu e-mailem)",
+            co_submit_cod: "Wyślij niewiążące zapytanie",
+            cod_only_post: "Dla płatności za pobraniem wybierz Česká pošta (Balík Do ruky) na terenie Czech.",
+            cod_success_title: "Zapytanie o pobranie wysłane",
+            cod_request_sent: "Dziękujemy! Niewiążące zapytanie zostało wysłane e-mailem. Pełną cenę wraz z ewentualną dopłatą potwierdzimy przed przyjęciem zamówienia. Wysyłka tylko za Państwa zgodą.",
+            payments_footer_notice: "Płatności GoPay są tymczasowo niedostępne. Wybierz pobranie lub przelew bankowy.",
+            payment_unavailable_error: "Płatności online są niedostępne. Wybierz pobranie lub przelew.",
+            co_submit_binding: "Zamówienie z obowiązkiem zapłaty",
             nav_products: "Produkty", nav_delivery: "Dostawa", nav_order: "Zamów teraz", nav_reviews: "Opinie",
             hero_badge: "100% Italiano · Import bezpośredni do Czech",
             hero_title1: "Oliwa z oliwek premium", hero_title2: "z Apulii dla Ciebie",
@@ -3535,6 +3650,19 @@ function gtag_report_conversion(url) {
             meta_desc: "Premium oliwa Extra Virgin bezpośrednio z Apulii, Włochy. Tłoczenie na zimno, bez pośredników. Dostawa na terenie całych Czech, odbiór w Brnie."
         },
         sk: {
+            payment_notice_title: "Online platby sú dočasne nedostupné",
+            payment_notice_body: "Platby kartou a online prevody cez GoPay sú dočasne nedostupné z dôvodu technickej údržby.",
+            payment_notice_cod: "Môžete poslať nezáväznú žiadosť o dobierku cez Českú poštu, ktorú potvrdíme e-mailom. Prípadný príplatok oznámime vopred.",
+            payment_notice_contact: "Otázky a dohodnutie doručenia:",
+            pay_unavailable: "Dočasne nedostupné",
+            pay_cod: "Dobierka – Česká pošta (po potvrdení e-mailom)",
+            co_submit_cod: "Poslať nezáväznú žiadosť",
+            cod_only_post: "Pre dobierku vyberte Českú poštu (Balík Do ruky) v rámci ČR.",
+            cod_success_title: "Žiadosť o dobierku odoslaná",
+            cod_request_sent: "Ďakujeme! Nezáväzná žiadosť bola odoslaná e-mailom. Celkovú cenu vrátane prípadného príplatku potvrdíme pred prijatím objednávky. Tovar odošleme až po vašom súhlase.",
+            payments_footer_notice: "Online platby GoPay sú dočasne nedostupné. Vyberte dobierku alebo bankový prevod.",
+            payment_unavailable_error: "Online platby sú dočasne nedostupné. Vyberte dobierku alebo prevod.",
+            co_submit_binding: "Objednávka s povinnosťou platby",
             nav_products: "Produkty", nav_delivery: "Doprava", nav_order: "Objednať", nav_reviews: "Recenzie",
             hero_badge: "100% Italiano · Priamy dovoz do ČR",
             hero_title1: "Prémiový olivový olej", hero_title2: "z Apúlie pre vás",
@@ -3741,6 +3869,8 @@ function gtag_report_conversion(url) {
         // card payments quietly fall back to the old "we'll contact you"
         // flow until it's filled in.
         const GOPAY_BACKEND_URL = 'https://apulia-gopay-backend.vercel.app';
+        const ONLINE_PAYMENT_MAINTENANCE = true;
+        const COD_REQUEST_VALUE = 'Dobírka po potvrzení e-mailem (Česká pošta)';
         // The exact text used for the "pay by card" radio option below —
         // must match the <input value="..."> for the branch to trigger.
         const GOPAY_PAYMENT_VALUE = 'Platební karta (platební brána)';
@@ -3812,6 +3942,7 @@ function gtag_report_conversion(url) {
         function renderDeliveryOptions() {
             const deliveryWrap = document.getElementById('deliveryOptions');
             const checkedId = (deliveryWrap.querySelector('input[name="delivery"]:checked') || {}).value;
+            const defaultId = document.querySelector('#checkoutForm input[name="payment"]:checked')?.value === COD_REQUEST_VALUE ? 'balik_doruky' : 'zasilkovna';
             const DELIVERY_VISUAL = {
                 zasilkovna: { imgClass: 'logo-wide', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>', img: 'img/carriers/zasilkovna.png', alt: 'Zásilkovna', cls: '' },
                 balik_doruky: { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1z"/><path d="M14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>', img: 'img/carriers/ceska-posta.png', alt: 'Česká pošta', cls: '' },
@@ -3822,7 +3953,7 @@ function gtag_report_conversion(url) {
                 const img = v.img ? `<img class="${v.imgClass || 'logo-full'}" src="${v.img}" alt="${v.alt}" onerror="var t=this.parentNode;this.remove();if(t&&!t.querySelector('img'))t.classList.remove('has-img')">` : '';
                 return `
                 <label class="delivery-option">
-                    <input type="radio" name="delivery" value="${d.id}" ${(checkedId ? checkedId === d.id : idx === 0) ? 'checked' : ''}>
+                    <input type="radio" name="delivery" value="${d.id}" ${(checkedId ? checkedId === d.id : d.id === defaultId) ? 'checked' : ''}>
                     <span class="opt-logo${v.img ? ' has-img' : ''}${v.cls}">${v.icon}${img}</span>
                     <span class="opt-text">${ct(d.key)}</span>
                     <span class="delivery-option-price">${d.price ? d.price + ' Kč' : ct('free')}</span>
@@ -3836,6 +3967,7 @@ function gtag_report_conversion(url) {
         window.refreshCartI18n = function () {
             renderCart();
             renderDeliveryOptions();
+            updatePaymentButtonText();
         };
 
         window.addToCart = function (btn) {
@@ -3876,7 +4008,14 @@ function gtag_report_conversion(url) {
         document.getElementById('cartClose').addEventListener('click', closeDrawer);
         document.getElementById('cartOverlay').addEventListener('click', closeDrawer);
 
+        function updatePaymentButtonText() {
+            const selected = document.querySelector('#checkoutForm input[name="payment"]:checked');
+            const button = document.querySelector('#checkoutForm button[type="submit"]');
+            if (button) button.textContent = ct(selected && selected.value === COD_REQUEST_VALUE ? 'co_submit_cod' : 'co_submit_binding');
+        }
+        document.querySelectorAll('#checkoutForm input[name="payment"]').forEach(radio => radio.addEventListener('change', updatePaymentButtonText));
         renderDeliveryOptions();
+        updatePaymentButtonText();
 
         // Clear the red "invalid" outline on a field as soon as the
         // customer starts fixing it, instead of leaving it red until the
@@ -3907,7 +4046,7 @@ function gtag_report_conversion(url) {
             // noticeKey shows a payment-status notice (pending / failed)
             // in the same modal instead of the "order sent" success text.
             const title = document.getElementById('orderSuccessTitle');
-            if (title) title.textContent = ct(noticeKey ? 'pay_status_title' : 'order_success_title');
+            if (title) title.textContent = ct(noticeKey === 'cod_request_sent' ? 'cod_success_title' : noticeKey ? 'pay_status_title' : 'order_success_title');
             document.getElementById('orderSuccessText').textContent = ct(noticeKey || (paidByCard ? 'order_confirm_paid' : 'order_confirm'));
             document.getElementById('orderSuccessModal').classList.add('open');
             document.getElementById('orderSuccessOverlay').classList.add('open');
@@ -3959,7 +4098,7 @@ function gtag_report_conversion(url) {
             document.getElementById('checkoutError').classList.remove('show');
         }
 
-        document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+        document.getElementById('checkoutForm').addEventListener('submit', async function (e) {
             e.preventDefault();
             const cart = getCart();
             if (!cart.length) return;
@@ -3998,10 +4137,22 @@ function gtag_report_conversion(url) {
                 return;
             }
             hideCheckoutError();
+            if (payment === COD_REQUEST_VALUE && (deliveryId !== 'balik_doruky' || country !== 'Czech Republic')) {
+                const errBox = document.getElementById('checkoutError');
+                errBox.textContent = ct('cod_only_post');
+                errBox.classList.add('show');
+                return;
+            }
+            if (ONLINE_PAYMENT_MAINTENANCE && (payment === GOPAY_PAYMENT_VALUE || payment === GOPAY_BANK_VALUE)) {
+                const errBox = document.getElementById('checkoutError');
+                errBox.textContent = ct('payment_unavailable_error');
+                errBox.classList.add('show');
+                return;
+            }
 
             // Google Ads conversion fires once the order is actually placed,
             // not on every "add to cart" click.
-            if (typeof gtag === 'function') {
+            if (payment !== COD_REQUEST_VALUE && typeof gtag === 'function') {
                 gtag('event', 'conversion', {
                     'send_to': 'AW-18385297819/moROCNWrmeAcEJvD5b5E',
                     'value': total,
@@ -4053,19 +4204,33 @@ function gtag_report_conversion(url) {
                 return;
             }
 
-            finalizeOrder(orderData);
-            saveCart([]);
-            renderCart();
-            closeCheckout();
-            e.target.reset();
-            showOrderSuccess();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.disabled = true;
+            try {
+                // Do not claim that a COD inquiry was received unless EmailJS accepted the seller notification.
+                await finalizeOrder(orderData);
+                saveCart([]);
+                renderCart();
+                closeCheckout();
+                e.target.reset();
+                renderDeliveryOptions();
+                updatePaymentButtonText();
+                showOrderSuccess(false, payment === COD_REQUEST_VALUE ? 'cod_request_sent' : undefined);
+            } catch (err) {
+                console.warn('Order email failed:', err);
+                const errBox = document.getElementById('checkoutError');
+                errBox.textContent = ct('err_contact_help').replace('{wa}', 'WhatsApp').replace('{email}', 'eddigood2020@gmail.com');
+                errBox.classList.add('show');
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
         });
 
         // Sends the seller notification email for a completed order. Shared
         // by the normal (cash/bank transfer) flow above and by the GoPay
         // return handler below, once a card payment is confirmed paid.
-        function finalizeOrder(orderData) {
-            if (!(EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && typeof emailjs !== 'undefined')) return;
+        async function finalizeOrder(orderData) {
+            if (!(EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && typeof emailjs !== 'undefined')) throw new Error('EmailJS unavailable');
             const params = {
                 to_email: NOTIFY_EMAIL,
                 customer_email: orderData.email,
@@ -4079,14 +4244,13 @@ function gtag_report_conversion(url) {
             };
             // 1) notification to the seller
             if (EMAILJS_TEMPLATE_ID) {
-                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params)
-                    .catch(err => console.warn('EmailJS send failed:', err));
+                await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params);
             }
             // 2) order confirmation to the customer (separate template, so a
             // failure here never affects the seller notification)
             if (EMAILJS_CUSTOMER_TEMPLATE_ID && orderData.email) {
-                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_CUSTOMER_TEMPLATE_ID, params)
-                    .catch(err => console.warn('EmailJS customer confirmation failed:', err));
+                try { await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_CUSTOMER_TEMPLATE_ID, params); }
+                catch (err) { console.warn('EmailJS customer confirmation failed:', err); }
             }
         }
 
@@ -4162,7 +4326,7 @@ function gtag_report_conversion(url) {
                     }
                     // when the backend has e-mail configured it already sent
                     // both order e-mails from GoPay's notification
-                    if (pending && !data.server_email) finalizeOrder(pending.order);
+                    if (pending && !data.server_email) finalizeOrder(pending.order).catch(err => console.warn('EmailJS after GoPay failed:', err));
                     saveCart([]);
                     renderCart();
                     showOrderSuccess(true);
