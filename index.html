@@ -1963,15 +1963,131 @@ function gtag_report_conversion(url) {
             .olive-spark { display: none; }
         }
     
-/* Temporary payment maintenance: clear accessible messaging, no broken card checkout. */
-.payment-maintenance { position:relative; z-index:20; margin:0; padding:16px 24px; background:#18261d; border-block:1px solid rgba(212,175,55,.35); color:#f6f1e7; }
-.payment-maintenance-inner { max-width:1100px; margin:auto; display:flex; flex-wrap:wrap; align-items:center; gap:9px 18px; font-size:14px; line-height:1.55; }
-.payment-maintenance strong { color:#e4c57f; font-size:15px; }
-.payment-maintenance a, .checkout-maintenance a { color:#e7ca8a; text-decoration:underline; text-underline-offset:3px; }
-.checkout-maintenance { padding:13px 15px; margin:10px 0 18px; border:1px solid rgba(212,175,55,.45); border-radius:12px; background:rgba(212,175,55,.08); color:#f6f1e7; font-size:13px; line-height:1.6; }
-.payment-disabled { opacity:.45; cursor:not-allowed!important; }
-.payment-disabled input { cursor:not-allowed; }
-.payment-disabled .payment-disabled-tag { margin-left:auto; color:#e4c57f; font-size:11px; }
+/* Maintenance notice: a compact, accessible status region below the fixed header.
+   The 83px / 67px offset equals the navigation's expanded height. */
+.nav.nav--maintenance {
+    background: rgba(11, 23, 16, .97);
+    border-bottom: 1px solid rgba(212, 184, 122, .16);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+.payment-maintenance {
+    position: relative;
+    z-index: 2;
+    margin: 83px 0 0;
+    padding: 17px clamp(18px, 3.2vw, 52px);
+    background: linear-gradient(115deg, #1d3124 0%, #14251b 100%);
+    border-bottom: 1px solid rgba(222, 198, 148, .28);
+    color: #f4f3e9;
+}
+.payment-maintenance::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 3px;
+    background: #d3b77b;
+    border-radius: 0 3px 3px 0;
+}
+.payment-maintenance-inner {
+    max-width: 1540px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px 34px;
+}
+.payment-maintenance-main { display: flex; align-items: flex-start; gap: 15px; min-width: 0; }
+.payment-maintenance-icon {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    border: 1px solid rgba(211,183,123,.35);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(211,183,123,.09);
+    color: #ecd39b;
+}
+.payment-maintenance-copy { min-width: 0; }
+.payment-maintenance-title {
+    margin: 0 0 4px;
+    font: 700 15px/1.35 'Inter',sans-serif;
+    letter-spacing: .01em;
+    color: #f5dfaf;
+}
+.payment-maintenance-description { margin: 0; color: #f6f3eb; font-size: 13px; line-height: 1.55; }
+.payment-maintenance-secondary { margin: 3px 0 0; color: #d2d7cc; font-size: 12.5px; line-height: 1.55; }
+.payment-maintenance-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.payment-maintenance-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border-radius: 999px;
+    border: 1px solid rgba(211,183,123,.48);
+    color: #f4dfb2;
+    text-decoration: none;
+    font: 600 12.5px/1.2 'Inter',sans-serif;
+    white-space: nowrap;
+    transition: background .16s ease, border-color .16s ease;
+}
+.payment-maintenance-action--primary { background: #dfc28b; border-color: #dfc28b; color: #17241a; }
+.payment-maintenance-action:hover { background: rgba(224,195,139,.14); color: #fff3d4; border-color: #ead4a6; }
+.payment-maintenance-action--primary:hover { color: #14251b; background: #f3d9aa; }
+.payment-maintenance-action:focus-visible { outline: 3px solid #fff4dc; outline-offset: 3px; }
+.payment-maintenance-action svg { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
+.checkout-maintenance {
+    padding: 14px 16px;
+    margin: 12px 0 18px;
+    border: 1px solid rgba(212, 175, 55, .4);
+    border-radius: 12px;
+    background: rgba(212, 175, 55, .07);
+    color: #f6f1e7;
+    font-size: 13px;
+    line-height: 1.65;
+}
+.checkout-maintenance strong { color: #f5dfaf; }
+.checkout-maintenance a { color: #f0d7a3; text-decoration: underline; text-underline-offset: 3px; }
+.checkout-price-summary {
+    margin: 15px 0 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.13);
+}
+.checkout-price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.checkout-price-row span { color: #e0e5da; font-size: 12.5px; line-height: 1.45; }
+.checkout-price-row strong { font-size: 18px; white-space: nowrap; color: #f1d59d; }
+.checkout-price-note { margin: 7px 0 0; color: #d8dace; font-size: 11.5px; line-height: 1.5; }
+.checkout-price-note[hidden] { display: none !important; }
+.payment-disabled { opacity: .48; cursor: not-allowed !important; }
+.payment-disabled input { cursor: not-allowed; }
+.payment-disabled .payment-disabled-tag { margin-left: auto; color: #e4c57f; font-size: 11px; }
+@media (max-width: 1050px) {
+    .payment-maintenance-inner { grid-template-columns: 1fr; gap: 13px; }
+    .payment-maintenance-actions { padding-left: 54px; }
+}
+@media (max-width: 480px) {
+    .payment-maintenance { margin-top: 67px; padding: 16px 17px 18px; }
+    .payment-maintenance-main { gap: 10px; }
+    .payment-maintenance-icon { width: 32px; height: 32px; flex-basis: 32px; border-radius: 10px; }
+    .payment-maintenance-title { font-size: 14px; }
+    .payment-maintenance-description { font-size: 12.5px; }
+    .payment-maintenance-secondary { font-size: 12px; }
+    .payment-maintenance-actions { padding-left: 0; }
+    .payment-maintenance-action { min-height: 42px; padding: 10px 14px; }
+}
+@media (max-width: 360px) {
+    .payment-maintenance-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .payment-maintenance-action { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .payment-maintenance-action { transition: none; }
+}
 </style>
 
     <!-- Google Ads tag (gtag.js) — loaded with Consent Mode: ad/analytics
@@ -1998,7 +2114,7 @@ function gtag_report_conversion(url) {
 <div class="cursor-glow" id="cursorGlow"></div>
 
 <!-- Nav -->
-<nav class="nav" id="navbar">
+<nav class="nav nav--maintenance" id="navbar">
     <a href="#" class="nav-logo">
         <div class="nav-logo-circle">
             <img src="https://z-cdn-media.chatglm.cn/files/c536d43d-cc21-4939-a3cf-a806319c5370.png?auth_key=1882224957-385b00bbd34646c3b7bdae4c82ce7fdb-0-763fb0ae96c2521ea7aaa26ac73adcc2" alt="Apulia Olive Oil CZ">
@@ -2039,15 +2155,29 @@ function gtag_report_conversion(url) {
     </button>
 </nav>
 
-<!-- Payment maintenance notice: visible on desktop and mobile, translations below. -->
-<section class="payment-maintenance" role="status" aria-live="polite">
+<!-- Payment maintenance notice, placed after the fixed navigation. -->
+<section class="payment-maintenance" id="paymentMaintenance" aria-labelledby="paymentMaintenanceHeading">
   <div class="payment-maintenance-inner">
-    <strong data-i18n="payment_notice_title">Dočasná odstávka online plateb</strong>
-    <span data-i18n="payment_notice_body">Platby kartou a online převodem přes GoPay jsou dočasně nedostupné z důvodu technické údržby.</span>
-    <span data-i18n="payment_notice_cod">Objednávku na dobírku přes Českou poštu lze nezávazně zaslat ke schválení e-mailem. Případný příplatek Vám předem sdělíme.</span>
-    <span data-i18n="payment_notice_contact">Pro dotazy a domluvu doručení nás kontaktujte:</span>
-    <a href="mailto:eddigood2020@gmail.com">e-mail</a>
-    <a href="https://wa.me/420604264270" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <div class="payment-maintenance-main">
+      <div class="payment-maintenance-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+      </div>
+      <div class="payment-maintenance-copy">
+        <h2 class="payment-maintenance-title" id="paymentMaintenanceHeading" data-i18n="payment_notice_title">Dočasné omezení online plateb</h2>
+        <p class="payment-maintenance-description" data-i18n="payment_notice_body">Platba kartou a online převodem GoPay je dočasně pozastavena z důvodu technických prací.</p>
+        <p class="payment-maintenance-secondary" data-i18n="payment_notice_cod">Objednávku můžete zaslat e-mailem nebo jako nezávaznou poptávku na dobírku přes Českou poštu. Případný příplatek potvrdíme předem.</p>
+      </div>
+    </div>
+    <div class="payment-maintenance-actions" aria-label="Kontakt">
+      <a class="payment-maintenance-action payment-maintenance-action--primary" href="mailto:eddigood2020@gmail.com?subject=Apulia%20Olive%20Oil%20%E2%80%93%20dotaz%20k%20objedn%C3%A1vce" aria-label="E-mail – Apulia Olive Oil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+        <span data-i18n="payment_notice_email_action">Napsat e-mail</span>
+      </a>
+      <a class="payment-maintenance-action" href="https://wa.me/420604264270" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp – Apulia Olive Oil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z"/><path d="M9 9.5c1.2 2.4 2.4 3.6 5 4.7"/><path d="M9 9.5 10 8M14 14.2l1.4-1"/></svg>
+        <span>WhatsApp</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -3031,6 +3161,13 @@ function gtag_report_conversion(url) {
                     <label class="delivery-option payment-disabled"><input type="radio" name="payment" value="Online převod (platební brána)" disabled> <span class="opt-logo"><i data-lucide="landmark"></i></span> <span class="opt-text" data-i18n="pay_gopay_bank">Online převod z účtu (GoPay)</span> <span class="payment-disabled-tag" data-i18n="pay_unavailable">Dočasně nedostupné</span></label>
                 </div>
             </div>
+            <div class="checkout-price-summary" id="checkoutPriceSummary">
+                <div class="checkout-price-row">
+                    <span data-i18n="checkout_total_label">Součet zboží a dopravy</span>
+                    <strong id="checkoutEstimatedTotal">—</strong>
+                </div>
+                <p class="checkout-price-note" id="checkoutCodPriceNote" data-i18n="checkout_cod_price_note">Případný příplatek za dobírku zatím není zahrnut. Celkovou cenu Vám potvrdíme e-mailem před přijetím objednávky.</p>
+            </div>
             <div class="checkout-error" id="checkoutError"></div>
             <button type="submit" class="checkout-submit" data-i18n="co_submit">Odeslat objednávku</button>
         </form>
@@ -3069,10 +3206,13 @@ function gtag_report_conversion(url) {
     /* ===================== i18n ===================== */
     const translations = {
         cs: {
-            payment_notice_title: "Dočasná odstávka online plateb",
-            payment_notice_body: "Platby kartou a online převodem přes GoPay jsou dočasně nedostupné z důvodu technické údržby.",
-            payment_notice_cod: "Objednávku na dobírku přes Českou poštu lze nezávazně zaslat ke schválení e-mailem. Případný příplatek Vám předem sdělíme.",
+            payment_notice_title: "Dočasné omezení online plateb",
+            payment_notice_body: "Platba kartou a online převodem GoPay je dočasně pozastavena z důvodu technických prací.",
+            payment_notice_cod: "Objednávku můžete zaslat e-mailem nebo jako nezávaznou poptávku na dobírku přes Českou poštu. Případný příplatek potvrdíme předem.",
             payment_notice_contact: "Pro dotazy a domluvu doručení nás kontaktujte:",
+            payment_notice_email_action: "Napsat e-mail",
+            checkout_total_label: "Součet zboží a dopravy",
+            checkout_cod_price_note: "Případný příplatek za dobírku zatím není zahrnut. Celkovou cenu Vám potvrdíme e-mailem před přijetím objednávky.",
             pay_unavailable: "Dočasně nedostupné",
             pay_cod: "Dobírka – Česká pošta (po potvrzení e-mailem)",
             co_submit_cod: "Odeslat nezávaznou poptávku",
@@ -3153,9 +3293,12 @@ function gtag_report_conversion(url) {
         },
         en: {
             payment_notice_title: "Online payments temporarily unavailable",
-            payment_notice_body: "Card payments and GoPay online transfers are temporarily unavailable due to technical maintenance.",
-            payment_notice_cod: "You can send a non-binding cash-on-delivery request via Czech Post for email confirmation. Any extra fee will be disclosed in advance.",
+            payment_notice_body: "Card and GoPay online-transfer payments are temporarily paused for technical maintenance.",
+            payment_notice_cod: "You may order by e-mail or send a non-binding Czech Post cash-on-delivery enquiry. Any COD surcharge will be confirmed in advance.",
             payment_notice_contact: "For questions or delivery arrangements, contact us:",
+            payment_notice_email_action: "Send an e-mail",
+            checkout_total_label: "Items and delivery subtotal",
+            checkout_cod_price_note: "Any COD surcharge is not included yet. We will confirm the full amount by e-mail before accepting your order.",
             pay_unavailable: "Temporarily unavailable",
             pay_cod: "Cash on delivery – Czech Post (subject to email confirmation)",
             co_submit_cod: "Send non-binding request",
@@ -3236,9 +3379,12 @@ function gtag_report_conversion(url) {
         },
         uk: {
             payment_notice_title: "Онлайн-оплата тимчасово недоступна",
-            payment_notice_body: "Оплата карткою та онлайн-переказ через GoPay тимчасово недоступні через технічні роботи.",
-            payment_notice_cod: "Можна надіслати необов'язковий запит на післяплату через Česká pošta з підтвердженням електронною поштою. Про можливу доплату повідомимо заздалегідь.",
+            payment_notice_body: "Оплату карткою та онлайн-переказом GoPay тимчасово призупинено через технічні роботи.",
+            payment_notice_cod: "Можна замовити електронною поштою або надіслати необов'язковий запит на післяплату через Česká pošta. Можливу доплату погодимо заздалегідь.",
             payment_notice_contact: "Запитання та узгодження доставки:",
+            payment_notice_email_action: "Написати e-mail",
+            checkout_total_label: "Товари та доставка",
+            checkout_cod_price_note: "Можлива доплата за післяплату поки не включена. Повну суму погодимо електронною поштою до прийняття замовлення.",
             pay_unavailable: "Тимчасово недоступно",
             pay_cod: "Післяплата — Česká pošta (після підтвердження e-mail)",
             co_submit_cod: "Надіслати запит без зобов'язань",
@@ -3319,9 +3465,12 @@ function gtag_report_conversion(url) {
         },
         ru: {
             payment_notice_title: "Онлайн-оплата временно недоступна",
-            payment_notice_body: "Оплата картой и онлайн-переводы GoPay временно недоступны из-за технических работ.",
-            payment_notice_cod: "Можно отправить необязательный запрос на наложенный платёж через Česká pošta с подтверждением по электронной почте. О возможной доплате сообщим заранее.",
+            payment_notice_body: "Оплата картой и онлайн-переводом GoPay временно приостановлена из-за технических работ.",
+            payment_notice_cod: "Можно заказать по электронной почте или отправить необязательный запрос на наложенный платёж через Česká pošta. Возможную доплату согласуем заранее.",
             payment_notice_contact: "Вопросы и согласование доставки:",
+            payment_notice_email_action: "Написать e-mail",
+            checkout_total_label: "Товары и доставка",
+            checkout_cod_price_note: "Возможная доплата за наложенный платёж пока не включена. Полную сумму подтвердим по электронной почте до принятия заказа.",
             pay_unavailable: "Временно недоступно",
             pay_cod: "Наложенный платёж — Česká pošta (после подтверждения e-mail)",
             co_submit_cod: "Отправить запрос без обязательств",
@@ -3402,9 +3551,12 @@ function gtag_report_conversion(url) {
         },
         it: {
             payment_notice_title: "Pagamenti online temporaneamente sospesi",
-            payment_notice_body: "I pagamenti con carta e i bonifici online tramite GoPay sono temporaneamente sospesi per manutenzione tecnica.",
-            payment_notice_cod: "Potete inviare una richiesta non vincolante di contrassegno tramite Česká pošta, da confermare via e-mail. Eventuali supplementi saranno comunicati prima.",
+            payment_notice_body: "I pagamenti con carta e i bonifici online GoPay sono temporaneamente sospesi per manutenzione tecnica.",
+            payment_notice_cod: "Potete ordinare via e-mail o inviare una richiesta non vincolante di contrassegno con Česká pošta. Gli eventuali supplementi saranno confermati in anticipo.",
             payment_notice_contact: "Per domande o accordi sulla consegna, contattateci:",
+            payment_notice_email_action: "Scrivi un'e-mail",
+            checkout_total_label: "Prodotti e spedizione",
+            checkout_cod_price_note: "L'eventuale supplemento per il contrassegno non è ancora incluso. Confermeremo l'importo totale via e-mail prima di accettare l'ordine.",
             pay_unavailable: "Temporaneamente non disponibile",
             pay_cod: "Contrassegno – Česká pošta (previa conferma via e-mail)",
             co_submit_cod: "Invia richiesta non vincolante",
@@ -3485,9 +3637,12 @@ function gtag_report_conversion(url) {
         },
         de: {
             payment_notice_title: "Online-Zahlungen vorübergehend nicht verfügbar",
-            payment_notice_body: "Kartenzahlungen und GoPay-Onlineüberweisungen sind wegen technischer Wartung vorübergehend nicht verfügbar.",
-            payment_notice_cod: "Eine unverbindliche Anfrage zur Nachnahme per Česká pošta ist möglich; wir bestätigen diese per E-Mail. Etwaige Zusatzkosten teilen wir vorab mit.",
+            payment_notice_body: "Karten- und GoPay-Onlinezahlungen sind aufgrund technischer Wartung vorübergehend ausgesetzt.",
+            payment_notice_cod: "Sie können per E-Mail bestellen oder eine unverbindliche Nachnahmeanfrage über Česká pošta senden. Etwaige Zusatzkosten bestätigen wir vorab.",
             payment_notice_contact: "Für Fragen und Lieferabsprachen kontaktieren Sie uns:",
+            payment_notice_email_action: "E-Mail schreiben",
+            checkout_total_label: "Waren und Versand",
+            checkout_cod_price_note: "Ein möglicher Nachnahmezuschlag ist noch nicht enthalten. Den Gesamtpreis bestätigen wir vor Annahme der Bestellung per E-Mail.",
             pay_unavailable: "Vorübergehend nicht verfügbar",
             pay_cod: "Nachnahme – Česká pošta (nach Bestätigung per E-Mail)",
             co_submit_cod: "Unverbindliche Anfrage senden",
@@ -3568,9 +3723,12 @@ function gtag_report_conversion(url) {
         },
         pl: {
             payment_notice_title: "Płatności online tymczasowo niedostępne",
-            payment_notice_body: "Płatności kartą i przelewy online GoPay są tymczasowo niedostępne z powodu prac technicznych.",
-            payment_notice_cod: "Można wysłać niewiążące zapytanie o pobranie za pośrednictwem Česká pošta, z potwierdzeniem e-mailem. Ewentualne dopłaty podamy z wyprzedzeniem.",
+            payment_notice_body: "Płatności kartą i przelewy online GoPay są tymczasowo wstrzymane z powodu prac technicznych.",
+            payment_notice_cod: "Można zamawiać e-mailem lub wysłać niewiążące zapytanie o pobranie przez Česká pošta. Ewentualną dopłatę potwierdzimy wcześniej.",
             payment_notice_contact: "Pytania i uzgodnienie dostawy:",
+            payment_notice_email_action: "Napisz e-mail",
+            checkout_total_label: "Towary i dostawa",
+            checkout_cod_price_note: "Ewentualna dopłata za pobranie nie jest jeszcze uwzględniona. Potwierdzimy pełną kwotę e-mailem przed przyjęciem zamówienia.",
             pay_unavailable: "Tymczasowo niedostępne",
             pay_cod: "Pobranie – Česká pošta (po potwierdzeniu e-mailem)",
             co_submit_cod: "Wyślij niewiążące zapytanie",
@@ -3651,9 +3809,12 @@ function gtag_report_conversion(url) {
         },
         sk: {
             payment_notice_title: "Online platby sú dočasne nedostupné",
-            payment_notice_body: "Platby kartou a online prevody cez GoPay sú dočasne nedostupné z dôvodu technickej údržby.",
-            payment_notice_cod: "Môžete poslať nezáväznú žiadosť o dobierku cez Českú poštu, ktorú potvrdíme e-mailom. Prípadný príplatok oznámime vopred.",
+            payment_notice_body: "Platby kartou a online prevody GoPay sú dočasne pozastavené pre technické práce.",
+            payment_notice_cod: "Objednávku môžete poslať e-mailom alebo ako nezáväznú žiadosť o dobierku cez Českú poštu. Prípadný príplatok potvrdíme vopred.",
             payment_notice_contact: "Otázky a dohodnutie doručenia:",
+            payment_notice_email_action: "Napísať e-mail",
+            checkout_total_label: "Tovar a doprava",
+            checkout_cod_price_note: "Prípadný príplatok za dobierku ešte nie je zahrnutý. Celkovú cenu potvrdíme e-mailom pred prijatím objednávky.",
             pay_unavailable: "Dočasne nedostupné",
             pay_cod: "Dobierka – Česká pošta (po potvrdení e-mailom)",
             co_submit_cod: "Poslať nezáväznú žiadosť",
@@ -4010,10 +4171,19 @@ function gtag_report_conversion(url) {
 
         function updatePaymentButtonText() {
             const selected = document.querySelector('#checkoutForm input[name="payment"]:checked');
+            const isCod = !!(selected && selected.value === COD_REQUEST_VALUE);
             const button = document.querySelector('#checkoutForm button[type="submit"]');
-            if (button) button.textContent = ct(selected && selected.value === COD_REQUEST_VALUE ? 'co_submit_cod' : 'co_submit_binding');
+            if (button) button.textContent = ct(isCod ? 'co_submit_cod' : 'co_submit_binding');
+            const selectedDelivery = document.querySelector('#deliveryOptions input[name="delivery"]:checked');
+            const delivery = DELIVERY.find(d => d.id === (selectedDelivery && selectedDelivery.value));
+            const total = cartTotal(getCart()) + (delivery ? delivery.price : 0);
+            const price = document.getElementById('checkoutEstimatedTotal');
+            if (price) price.textContent = total.toLocaleString('cs-CZ') + ' Kč';
+            const feeNote = document.getElementById('checkoutCodPriceNote');
+            if (feeNote) feeNote.hidden = !isCod;
         }
         document.querySelectorAll('#checkoutForm input[name="payment"]').forEach(radio => radio.addEventListener('change', updatePaymentButtonText));
+        document.getElementById('deliveryOptions').addEventListener('change', updatePaymentButtonText);
         renderDeliveryOptions();
         updatePaymentButtonText();
 
@@ -4027,6 +4197,7 @@ function gtag_report_conversion(url) {
         function openCheckout() {
             if (!getCart().length) return;
             closeDrawer();
+            updatePaymentButtonText();
             document.getElementById('checkoutModal').classList.add('open');
             document.getElementById('checkoutOverlay').classList.add('open');
             document.body.style.overflow = 'hidden';
